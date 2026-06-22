@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+
+  backend:
+    build: ./backend
+    container_name: typeahead-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      # persist the SQLite DB file across container restarts
+      - ./backend/search.db:/app/search.db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: typeahead-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
